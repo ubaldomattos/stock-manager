@@ -39,6 +39,12 @@ public class ProductController {
         return service.search(search, categoryId, active, lowStock);
     }
 
+    /** Listagem dedicada de produtos com estoque baixo, mais críticos primeiro. */
+    @GetMapping("/low-stock")
+    public List<ProductResponse> lowStock() {
+        return service.findLowStock();
+    }
+
     @GetMapping("/{id}")
     public ProductResponse get(@PathVariable Long id) {
         return service.findById(id);

@@ -97,6 +97,17 @@ public class StockMovementService {
         return PageResponse.of(result, m -> MovementResponse.from(m, reversed.contains(m.getId())));
     }
 
+    /** Últimas movimentações pela ordem real de registro (não pela data informada). */
+    @Transactional(readOnly = true)
+    public List<MovementResponse> recent(int limit) {
+        Page<StockMovement> result = movements.findAll(MovementSpecifications.filter(null, null, null, null),
+                PageRequest.of(0, limit, Sort.by(Sort.Order.desc("id"))));
+        Set<Long> reversed = reversedIds(result.getContent());
+        return result.getContent().stream()
+                .map(m -> MovementResponse.from(m, reversed.contains(m.getId())))
+                .toList();
+    }
+
     /** Valida que o período informado é coerente. Público para ser reutilizado por relatórios. */
     public static void validatePeriod(LocalDate from, LocalDate to) {
         if (from != null && to != null && from.isAfter(to)) {

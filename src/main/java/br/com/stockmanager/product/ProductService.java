@@ -1,6 +1,7 @@
 package br.com.stockmanager.product;
 
 import java.time.LocalDate;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 
@@ -21,6 +22,11 @@ import br.com.stockmanager.product.dto.ProductResponse;
 @Service
 public class ProductService {
 
+    /** Mais crítico primeiro: menor diferença entre saldo e mínimo; empate resolvido pelo nome. */
+    private static final Comparator<ProductResponse> LOW_STOCK_ORDER = Comparator
+            .comparingInt((ProductResponse p) -> p.quantity() - p.minStock())
+            .thenComparing(ProductResponse::name, String.CASE_INSENSITIVE_ORDER);
+
     private final ProductRepository products;
     private final CategoryRepository categories;
     private final StockMovementRepository movements;
@@ -36,6 +42,17 @@ public class ProductService {
     public List<ProductResponse> search(String search, Long categoryId, Boolean active, boolean lowStock) {
         return products.findAll(ProductSpecifications.filter(search, categoryId, active, lowStock), Sort.by("name"))
                 .stream().map(ProductResponse::from).toList();
+    }
+
+    /**
+     * Produtos ativos com saldo igual ou inferior ao mínimo, mais críticos primeiro:
+     * ordenados pela diferença entre saldo e mínimo (mais negativa primeiro) e depois pelo nome.
+     */
+    @Transactional(readOnly = true)
+    public List<ProductResponse> findLowStock() {
+        return search(null, null, null, true).stream()
+                .sorted(LOW_STOCK_ORDER)
+                .toList();
     }
 
     @Transactional(readOnly = true)

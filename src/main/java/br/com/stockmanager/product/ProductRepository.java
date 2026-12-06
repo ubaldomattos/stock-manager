@@ -23,6 +23,16 @@ public interface ProductRepository extends JpaRepository<Product, Long>, JpaSpec
     @EntityGraph(attributePaths = "category")
     List<Product> findAll(Specification<Product> spec, Sort sort);
 
+    long countByActiveTrue();
+
+    /** Saldo e custo dos produtos ativos com estoque, para o cálculo do valor total. */
+    @Query("""
+            SELECT new br.com.stockmanager.product.StockCost(p.quantity, p.costPrice)
+              FROM Product p
+             WHERE p.active = true AND p.quantity > 0
+            """)
+    List<StockCost> findActiveStockCosts();
+
     /*
      * Alterações de saldo são feitas por UPDATE atômico no banco, e não lendo o saldo, somando em Java
      * e gravando. Assim a verificação e a alteração acontecem no mesmo comando, sem janela para
