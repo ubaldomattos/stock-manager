@@ -16,7 +16,8 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import br.com.stockmanager.category.CategoryRepository;
+import br.com.stockmanager.category.CategoryService;
+import br.com.stockmanager.common.text.PortugueseOrder;
 import br.com.stockmanager.movement.MovementSpecifications;
 import br.com.stockmanager.movement.MovementType;
 import br.com.stockmanager.movement.StockMovement;
@@ -43,10 +44,10 @@ public class ReportService {
     private static final Sort CHRONOLOGICAL = Sort.by(Sort.Order.asc("movementDate"), Sort.Order.asc("id"));
 
     private final ProductService productService;
-    private final CategoryRepository categories;
+    private final CategoryService categories;
     private final StockMovementRepository movements;
 
-    public ReportService(ProductService productService, CategoryRepository categories,
+    public ReportService(ProductService productService, CategoryService categories,
             StockMovementRepository movements) {
         this.productService = productService;
         this.categories = categories;
@@ -57,7 +58,9 @@ public class ReportService {
     public List<MovementSummaryResponse> movementSummary(Long productId, Long categoryId, LocalDate from,
             LocalDate to) {
         StockMovementService.validatePeriod(from, to);
-        return movements.summarize(productId, categoryId, from, to);
+        return movements.summarize(productId, categoryId, from, to).stream()
+                .sorted(PortugueseOrder.by(MovementSummaryResponse::productName))
+                .toList();
     }
 
     /** Todas as categorias, inclusive as sem produtos ativos, em ordem alfabética. */
@@ -66,7 +69,7 @@ public class ReportService {
         Map<Long, List<ProductResponse>> byCategory = productService.search(null, null, true, false).stream()
                 .collect(Collectors.groupingBy(ProductResponse::categoryId));
 
-        return categories.findAllByOrderByNameAsc().stream()
+        return categories.findAllSorted().stream()
                 .map(category -> {
                     List<ProductResponse> items = byCategory.getOrDefault(category.getId(), List.of());
                     long units = items.stream().mapToLong(ProductResponse::quantity).sum();

@@ -121,7 +121,7 @@ Mais detalhes e a solução de problemas comuns estão em [docs/INSTALACAO.md](d
 ./mvnw verify          # Linux / macOS
 ```
 
-São 92 testes automatizados, que usam SQLite em memória e não dependem de serviços externos. Eles cobrem:
+São 94 testes automatizados, que usam SQLite em memória e não dependem de serviços externos. Eles cobrem:
 
 - cadastro e validação de categorias e produtos, incluindo SKU e nome duplicados;
 - entradas, saídas, saída maior que o saldo, estorno e imutabilidade do histórico;
@@ -167,17 +167,29 @@ Parâmetros, códigos de status e formato de erro: [docs/ARQUITETURA.md](docs/AR
 
 ## Capturas de tela
 
-As capturas ficam em [`docs/imagens/`](docs/imagens/) e serão adicionadas em breve.
+Capturas com dados fictícios.
 
-<!-- Descomente quando as imagens estiverem em docs/imagens/:
-| Dashboard (tema claro) | Dashboard (tema escuro) |
+**Dashboard:** indicadores, alertas de estoque baixo e movimentações recentes.
+
+| Tema claro | Tema escuro |
 |---|---|
 | ![Dashboard no tema claro](docs/imagens/dashboard-claro.png) | ![Dashboard no tema escuro](docs/imagens/dashboard-escuro.png) |
 
-| Produtos | Movimentações | Celular |
-|---|---|---|
-| ![Lista de produtos](docs/imagens/produtos.png) | ![Histórico de movimentações](docs/imagens/movimentacoes.png) | ![Interface no celular](docs/imagens/mobile.png) |
--->
+**Produtos:** filtros, etiqueta de estoque baixo e ações por linha.
+
+![Lista de produtos](docs/imagens/produtos.png)
+
+**Movimentações:** histórico imutável com estorno.
+
+![Histórico de movimentações](docs/imagens/movimentacoes.png)
+
+**Relatórios:** resumo por período e estoque por categoria.
+
+![Relatórios](docs/imagens/relatorios.png)
+
+**Celular:** menu recolhido e tabelas em cartões.
+
+<img src="docs/imagens/mobile.png" alt="Lista de produtos no celular" width="320">
 
 ## Documentação
 

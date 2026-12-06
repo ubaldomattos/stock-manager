@@ -254,6 +254,19 @@ class ProductApiTest {
     }
 
     @Test
+    void listsProductsInPortugueseAlphabeticalOrder() throws Exception {
+        createProduct("Zíper", "ORD-1", 0, 0, "1.00", "2.00").andExpect(status().isCreated());
+        createProduct("Água mineral", "ORD-2", 0, 0, "1.00", "2.00").andExpect(status().isCreated());
+        createProduct("borracha", "ORD-3", 0, 0, "1.00", "2.00").andExpect(status().isCreated());
+
+        // Por código de caractere, "Água" viria depois de "Zíper", e "borracha" (minúscula) iria para o fim.
+        mvc.perform(get("/api/products"))
+                .andExpect(jsonPath("$[0].name").value("Água mineral"))
+                .andExpect(jsonPath("$[1].name").value("borracha"))
+                .andExpect(jsonPath("$[2].name").value("Zíper"));
+    }
+
+    @Test
     void searchTreatsPercentAndUnderscoreAsLiteralCharacters() throws Exception {
         createProduct("Item", "ITEM-1", 0, 0, "1.00", "2.00").andExpect(status().isCreated());
 

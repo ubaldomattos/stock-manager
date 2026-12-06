@@ -54,7 +54,8 @@ br.com.stockmanager
 └── common/
     ├── dto/                        # PageResponse
     ├── exception/                  # exceções de negócio, ErrorResponse, GlobalExceptionHandler
-    └── persistence/                # MoneyConverter (BigDecimal ⇄ centavos)
+    ├── persistence/                # MoneyConverter (BigDecimal ⇄ centavos)
+    └── text/                       # PortugueseOrder (ordem alfabética pt-BR)
 
 src/main/resources
 ├── application.yml
@@ -83,6 +84,7 @@ services. Os controllers apenas recebem a requisição, validam o DTO e delegam.
 | `ReportService` | Relatórios em JSON e geração dos CSVs. |
 | `CsvWriter` | Monta o CSV: BOM, separador, escape RFC 4180, proteção contra fórmulas e formatação brasileira. |
 | `MoneyConverter` | Converte `BigDecimal` para centavos (`INTEGER`) ao gravar e de volta ao ler. |
+| `PortugueseOrder` | Ordem alfabética do português (`Collator` pt-BR) para listas de produtos, categorias e relatórios. |
 | `GlobalExceptionHandler` | Converte exceções no formato `ErrorResponse` com o status HTTP adequado e registra no log os erros inesperados. |
 
 ## 5. Modelo de dados
@@ -273,6 +275,7 @@ static/
 | Pool de conexões de tamanho 1 | Limitação de escrita do SQLite. | Pool padrão (10), com erros "database is locked". |
 | CSV gerado em memória | Um erro de validação sai como JSON 422, e não como arquivo cortado. O volume é de pequena empresa. | `StreamingResponseBody`. |
 | Front-end sem framework | Sem build separado e sem dependências. Simples de entender e manter. | React, Angular ou Vue. |
+| Ordenação por nome feita em Java | O SQLite ordena por código de caractere ("Água" depois de "Zebra"). O `Collator` pt-BR trata acentos e maiúsculas como o usuário espera. | `ORDER BY name` no banco, ou uma *collation* personalizada no SQLite. |
 | Pacotes por funcionalidade | Cada área fica coesa e fácil de localizar. | Pacotes por camada (`controller/`, `service/`...). |
 
 ## 11. Possíveis evoluções

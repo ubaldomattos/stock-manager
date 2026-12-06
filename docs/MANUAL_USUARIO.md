@@ -27,6 +27,8 @@ As etiquetas têm cores fixas em todas as telas:
 | **Inativo** | Cinza | Produto fora de uso: não aceita movimentações e fica fora dos indicadores. |
 | **Estornada** | Cinza | Movimentação já compensada por um estorno. |
 
+![Tela inicial (Dashboard) no tema claro](imagens/dashboard-claro.png)
+
 Mensagens de sucesso e de erro aparecem no canto inferior direito e somem sozinhas após
 alguns segundos. Clique em uma mensagem para fechá-la antes.
 
@@ -71,6 +73,8 @@ topo, que se combinam entre si:
 - **Buscar:** parte do nome ou do SKU, sem diferenciar maiúsculas. A lista é filtrada enquanto você digita.
 - **Categoria** e **Situação** (ativos ou inativos).
 - **Só estoque baixo:** mostra apenas os produtos em alerta.
+
+![Lista de produtos com filtros, etiqueta "Baixo" e produto inativo](imagens/produtos.png)
 
 ### 4.3 Edição
 
@@ -123,6 +127,8 @@ antigas, 20 por página. Cada linha mostra:
 | **Saldo após** | Saldo do produto logo depois desta movimentação. |
 | **Observação** | Texto informado. Estornos mostram "Estorno da movimentação #N". |
 | **Registrado em** | Número da movimentação (#) e data e hora reais do registro. |
+
+![Histórico de movimentações com uma entrada estornada](imagens/movimentacoes.png)
 
 Filtros disponíveis: **produto**, **categoria**, **tipo** e **período** (De/Até, inclusive).
 O botão **Limpar filtros** volta à lista completa.
@@ -200,6 +206,8 @@ período e clique em **Gerar**. A última linha traz os totais.
 
 Use para responder perguntas como "quanto saiu de cada produto neste mês?".
 
+![Relatórios: resumo de movimentações e estoque por categoria](imagens/relatorios.png)
+
 ### 10.2 Estoque por categoria
 
 Mostra, para cada categoria: quantidade de produtos ativos, total de unidades e valor a custo.
@@ -243,6 +251,12 @@ Isso é proposital: impede que a planilha execute o texto como fórmula.
 Clique no ícone de **lua** (para o tema escuro) ou de **sol** (para o tema claro), na barra
 superior. A escolha fica salva no navegador e vale nas próximas visitas. No primeiro acesso,
 o sistema segue a preferência do sistema operacional.
+
+![Dashboard no tema escuro](imagens/dashboard-escuro.png)
+
+No celular, o menu fica no botão ☰ e cada linha das tabelas vira um cartão:
+
+<img src="imagens/mobile.png" alt="Lista de produtos no celular" width="320">
 
 ## 12. Mensagens frequentes
 

@@ -14,6 +14,7 @@ import br.com.stockmanager.category.CategoryRepository;
 import br.com.stockmanager.common.exception.BusinessRuleException;
 import br.com.stockmanager.common.exception.ConflictException;
 import br.com.stockmanager.common.exception.ResourceNotFoundException;
+import br.com.stockmanager.common.text.PortugueseOrder;
 import br.com.stockmanager.movement.StockMovement;
 import br.com.stockmanager.movement.StockMovementRepository;
 import br.com.stockmanager.product.dto.ProductRequest;
@@ -25,7 +26,7 @@ public class ProductService {
     /** Mais crítico primeiro: menor diferença entre saldo e mínimo; empate resolvido pelo nome. */
     private static final Comparator<ProductResponse> LOW_STOCK_ORDER = Comparator
             .comparingInt((ProductResponse p) -> p.quantity() - p.minStock())
-            .thenComparing(ProductResponse::name, String.CASE_INSENSITIVE_ORDER);
+            .thenComparing(ProductResponse::name, PortugueseOrder.TEXT);
 
     private final ProductRepository products;
     private final CategoryRepository categories;
@@ -40,8 +41,9 @@ public class ProductService {
 
     @Transactional(readOnly = true)
     public List<ProductResponse> search(String search, Long categoryId, Boolean active, boolean lowStock) {
-        return products.findAll(ProductSpecifications.filter(search, categoryId, active, lowStock), Sort.by("name"))
-                .stream().map(ProductResponse::from).toList();
+        // Ordenado em Java: a ordem do SQLite não respeita acentos ("Água" iria para o fim).
+        return products.findAll(ProductSpecifications.filter(search, categoryId, active, lowStock), Sort.by("id"))
+                .stream().map(ProductResponse::from).sorted(PortugueseOrder.by(ProductResponse::name)).toList();
     }
 
     /**

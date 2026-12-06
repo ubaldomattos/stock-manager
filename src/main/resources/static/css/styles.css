@@ -133,7 +133,8 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
     position: sticky; top: 0; z-index: 20;
 }
 .topbar-title { font-weight: 600; flex: 1; }
-.menu-btn { display: none; }
+/* Seletor mais específico que .icon-btn, que é declarado depois e também define display. */
+.topbar .menu-btn { display: none; }
 
 .view { padding: 1.5rem; width: 100%; max-width: 1280px; margin: 0 auto; outline: none; }
 
@@ -256,6 +257,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--p
 .cell-title { font-weight: 600; }
 .cell-sub { color: var(--muted); font-size: .8rem; }
 .note-cell { max-width: 280px; overflow-wrap: anywhere; }
+.table .nowrap { white-space: nowrap; }
 .positive { color: var(--success); }
 .negative { color: var(--danger); }
 
@@ -326,7 +328,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--p
 }
 
 @media (max-width: 860px) {
-    .menu-btn { display: inline-flex; }
+    .topbar .menu-btn { display: inline-flex; }
     .sidebar {
         position: fixed; left: 0; top: 0; z-index: 30;
         transform: translateX(-100%); transition: transform .2s ease;
@@ -346,9 +348,20 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--p
     .table.responsive thead { display: none; }
     .table.responsive, .table.responsive tbody, .table.responsive tr, .table.responsive td { display: block; width: 100%; }
     .table.responsive tr { border: 1px solid var(--border); border-radius: var(--radius-sm); margin-bottom: .75rem; padding: .35rem .25rem; }
-    .table.responsive td { border: none; padding: .3rem .6rem; display: flex; justify-content: space-between; gap: 1rem; text-align: right; }
-    .table.responsive td::before { content: attr(data-label); font-weight: 600; color: var(--muted); text-align: left; }
-    .table.responsive td.actions { justify-content: flex-end; flex-wrap: wrap; gap: .35rem; white-space: normal; }
+    /* Grade de 2 colunas: rótulo à esquerda; todo o conteúdo da célula empilhado à direita
+       (ex.: nome do produto com o SKU logo abaixo). */
+    .table.responsive td {
+        border: none; padding: .3rem .6rem;
+        display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1rem;
+        align-items: center; text-align: right;
+    }
+    .table.responsive td::before {
+        content: attr(data-label); font-weight: 600; color: var(--muted); text-align: left;
+        grid-column: 1; grid-row: 1 / span 3; align-self: start;
+    }
+    /* justify-self: end evita que etiquetas (badges) se estiquem pela largura da coluna. */
+    .table.responsive td > * { grid-column: 2; justify-self: end; }
+    .table.responsive td.actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: .35rem; white-space: normal; }
     .table.responsive td.actions::before { content: none; }
     .table.responsive td.actions .btn + .btn { margin-left: 0; }
     .table.responsive tfoot { display: block; }

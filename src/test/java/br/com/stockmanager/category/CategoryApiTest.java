@@ -100,6 +100,18 @@ class CategoryApiTest {
     }
 
     @Test
+    void listsCategoriesInPortugueseAlphabeticalOrder() throws Exception {
+        createCategory("Utensílios").andExpect(status().isCreated());
+        createCategory("Óleos").andExpect(status().isCreated());
+        createCategory("bebidas").andExpect(status().isCreated());
+
+        mvc.perform(get("/api/categories"))
+                .andExpect(jsonPath("$[0].name").value("bebidas"))
+                .andExpect(jsonPath("$[1].name").value("Óleos"))
+                .andExpect(jsonPath("$[2].name").value("Utensílios"));
+    }
+
+    @Test
     void updatesCategory() throws Exception {
         long id = createAndGetId("Higiene");
 

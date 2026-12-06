@@ -103,6 +103,7 @@ acontecem na mesma transação, inclusive com operações simultâneas.
 | RN14 | A edição de um produto não altera o saldo. Se duas edições concorrentes partirem da mesma versão do produto, a segunda é recusada. |
 | RN15 | O valor do estoque é a soma de `saldo × preço de custo` dos produtos ativos, calculada com aritmética decimal exata. |
 | RN16 | O período dos filtros é inclusivo, e a data inicial não pode ser posterior à final. |
+| RN17 | Listas de produtos, categorias e relatórios seguem a ordem alfabética do português: acentos e maiúsculas não alteram a posição ("Água" antes de "borracha", que vem antes de "Zíper"). |
 
 ## 6. Exportações CSV
 

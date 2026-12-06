@@ -9,6 +9,7 @@ import br.com.stockmanager.category.dto.CategoryRequest;
 import br.com.stockmanager.category.dto.CategoryResponse;
 import br.com.stockmanager.common.exception.ConflictException;
 import br.com.stockmanager.common.exception.ResourceNotFoundException;
+import br.com.stockmanager.common.text.PortugueseOrder;
 
 @Service
 public class CategoryService {
@@ -21,7 +22,13 @@ public class CategoryService {
 
     @Transactional(readOnly = true)
     public List<CategoryResponse> findAll() {
-        return repository.findAllByOrderByNameAsc().stream().map(CategoryResponse::from).toList();
+        return findAllSorted().stream().map(CategoryResponse::from).toList();
+    }
+
+    /** Todas as categorias em ordem alfabética do português (acentos junto das letras sem acento). */
+    @Transactional(readOnly = true)
+    public List<Category> findAllSorted() {
+        return repository.findAll().stream().sorted(PortugueseOrder.by(Category::getName)).toList();
     }
 
     @Transactional(readOnly = true)

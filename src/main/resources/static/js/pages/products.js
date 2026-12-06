@@ -131,7 +131,7 @@ function productTable(products) {
                             <td data-label="Produto"><div class="cell-title">${p.name}</div><div class="cell-sub">${p.sku}</div></td>
                             <td data-label="Categoria">${p.categoryName}</td>
                             <td data-label="Saldo" class="num">
-                                ${p.lowStock ? html`<span class="badge badge-warning">Baixo</span> ` : ''}${formatInt(p.quantity)}
+                                <span>${p.lowStock ? html`<span class="badge badge-warning">Baixo</span> ` : ''}${formatInt(p.quantity)}</span>
                             </td>
                             <td data-label="Mínimo" class="num">${formatInt(p.minStock)}</td>
                             <td data-label="Custo" class="num">${formatMoney(p.costPrice)}</td>

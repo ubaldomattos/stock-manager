@@ -144,13 +144,12 @@ function movementTable(movements) {
                             <td data-label="Data">${formatDate(m.movementDate)}</td>
                             <td data-label="Produto"><div class="cell-title">${m.productName}</div><div class="cell-sub">${m.productSku}</div></td>
                             <td data-label="Tipo">
-                                ${typeBadge(m.type)}
-                                ${m.reversed ? html`<span class="badge badge-muted">Estornada</span>` : ''}
+                                <span>${typeBadge(m.type)} ${m.reversed ? html`<span class="badge badge-muted">Estornada</span>` : ''}</span>
                             </td>
                             <td data-label="Qtd." class="num">${formatInt(m.quantity)}</td>
                             <td data-label="Saldo após" class="num">${formatInt(m.balanceAfter)}</td>
                             <td data-label="Observação" class="note-cell">${m.note}</td>
-                            <td data-label="Registrado em"><span class="cell-sub">#${m.id} · ${formatDateTime(m.createdAt)}</span></td>
+                            <td data-label="Registrado em" class="nowrap"><span class="cell-sub">#${m.id} · ${formatDateTime(m.createdAt)}</span></td>
                             <td class="actions">
                                 ${!m.reversed && !m.reversesId ? html`
                                     <button type="button" class="btn btn-ghost btn-sm" data-action="reverse" data-id="${m.id}">Estornar</button>` : ''}
