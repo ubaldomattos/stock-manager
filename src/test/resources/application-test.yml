@@ -1,0 +1,9 @@
+spring:
+  datasource:
+    # Banco em memória compartilhado: nenhum arquivo é criado e não há dependência externa.
+    # O pool tem uma única conexão (ver application.yml), que mantém o banco vivo durante o teste.
+    url: jdbc:sqlite:file:stockmanager-test?mode=memory&cache=shared&foreign_keys=on
+    hikari:
+      # Sem expirar a conexão, para o banco em memória não ser descartado no meio da execução.
+      max-lifetime: 0
+      idle-timeout: 0
