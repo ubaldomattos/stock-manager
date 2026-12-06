@@ -25,6 +25,9 @@ spring:
     locations: classpath:db/migration
   jackson:
     default-property-inclusion: non_null
+    deserialization:
+      # Sem isso, 1.5 em um campo inteiro seria truncado silenciosamente para 1.
+      accept-float-as-int: false
 
 server:
   port: 8080

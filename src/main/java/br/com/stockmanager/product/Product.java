@@ -39,8 +39,11 @@ public class Product {
     @JoinColumn(name = "category_id", nullable = false)
     private Category category;
 
-    /** Saldo atual. Só muda por movimentações de estoque, nunca por edição direta do produto. */
-    @Column(nullable = false)
+    /**
+     * Saldo atual. Só muda por movimentações de estoque (UPDATE atômico em ProductRepository).
+     * {@code updatable = false} impede que uma edição do produto regrave um saldo lido antes.
+     */
+    @Column(nullable = false, updatable = false)
     private int quantity;
 
     @Column(name = "min_stock", nullable = false)
