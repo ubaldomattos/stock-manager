@@ -4,7 +4,8 @@ spring:
   datasource:
     # foreign_keys: o SQLite deixa as chaves estrangeiras desligadas por padrão.
     # busy_timeout: espera até 5s por um lock de escrita em vez de falhar na hora.
-    url: jdbc:sqlite:${STOCK_MANAGER_DB:./data/stock-manager.db}?foreign_keys=on&busy_timeout=5000
+    # date_class=TEXT: grava datas como texto legível (padrão do driver seria número em milissegundos).
+    url: jdbc:sqlite:${STOCK_MANAGER_DB:./data/stock-manager.db}?foreign_keys=on&busy_timeout=5000&date_class=TEXT
     driver-class-name: org.sqlite.JDBC
     hikari:
       # O SQLite aceita um único escritor por vez. Uma conexão no pool serializa
@@ -13,8 +14,9 @@ spring:
   jpa:
     open-in-view: false
     hibernate:
-      # O esquema é gerenciado pelo Flyway; o Hibernate apenas confere se bate com as entidades.
-      ddl-auto: validate
+      # O esquema é gerenciado só pelo Flyway. Não usamos "validate" porque o SQLite tem tipagem
+      # flexível (INTEGER, TEXT) e a validação reprova tipos equivalentes (ex.: INTEGER x BIGINT).
+      ddl-auto: none
     properties:
       hibernate:
         dialect: org.hibernate.community.dialect.SQLiteDialect
