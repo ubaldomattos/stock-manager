@@ -14,12 +14,15 @@ public final class MovementSpecifications {
     private MovementSpecifications() {
     }
 
-    public static Specification<StockMovement> filter(Long productId, MovementType type, LocalDate from,
-            LocalDate to) {
+    public static Specification<StockMovement> filter(Long productId, Long categoryId, MovementType type,
+            LocalDate from, LocalDate to) {
         return (root, query, cb) -> {
             List<Predicate> predicates = new ArrayList<>();
             if (productId != null) {
                 predicates.add(cb.equal(root.get("product").get("id"), productId));
+            }
+            if (categoryId != null) {
+                predicates.add(cb.equal(root.get("product").get("category").get("id"), categoryId));
             }
             if (type != null) {
                 predicates.add(cb.equal(root.get("type"), type));
@@ -32,5 +35,9 @@ public final class MovementSpecifications {
             }
             return cb.and(predicates.toArray(new Predicate[0]));
         };
+    }
+
+    public static Specification<StockMovement> all() {
+        return filter(null, null, null, null, null);
     }
 }

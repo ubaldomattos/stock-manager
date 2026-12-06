@@ -2,7 +2,18 @@ package br.com.stockmanager.movement;
 
 public enum MovementType {
     /** Entrada: aumenta o saldo. */
-    IN,
+    IN("Entrada"),
     /** Saída: reduz o saldo. */
-    OUT
+    OUT("Saída");
+
+    private final String label;
+
+    MovementType(String label) {
+        this.label = label;
+    }
+
+    /** Nome em português, para relatórios. */
+    public String label() {
+        return label;
+    }
 }

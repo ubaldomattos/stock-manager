@@ -33,12 +33,13 @@ public class StockMovementController {
     @GetMapping
     public PageResponse<MovementResponse> list(
             @RequestParam(required = false) Long productId,
+            @RequestParam(required = false) Long categoryId,
             @RequestParam(required = false) MovementType type,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "20") int size) {
-        return service.search(productId, type, from, to, page, size);
+        return service.search(productId, categoryId, type, from, to, page, size);
     }
 
     @GetMapping("/{id}")

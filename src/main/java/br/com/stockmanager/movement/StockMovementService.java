@@ -87,12 +87,12 @@ public class StockMovementService {
     }
 
     @Transactional(readOnly = true)
-    public PageResponse<MovementResponse> search(Long productId, MovementType type, LocalDate from, LocalDate to,
-            int page, int size) {
+    public PageResponse<MovementResponse> search(Long productId, Long categoryId, MovementType type,
+            LocalDate from, LocalDate to, int page, int size) {
         validatePeriod(from, to);
         PageRequest pageable = PageRequest.of(Math.max(page, 0), Math.clamp(size, 1, MAX_PAGE_SIZE), HISTORY_ORDER);
-        Page<StockMovement> result = movements.findAll(MovementSpecifications.filter(productId, type, from, to),
-                pageable);
+        Page<StockMovement> result = movements.findAll(
+                MovementSpecifications.filter(productId, categoryId, type, from, to), pageable);
         Set<Long> reversed = reversedIds(result.getContent());
         return PageResponse.of(result, m -> MovementResponse.from(m, reversed.contains(m.getId())));
     }
@@ -100,7 +100,7 @@ public class StockMovementService {
     /** Últimas movimentações pela ordem real de registro (não pela data informada). */
     @Transactional(readOnly = true)
     public List<MovementResponse> recent(int limit) {
-        Page<StockMovement> result = movements.findAll(MovementSpecifications.filter(null, null, null, null),
+        Page<StockMovement> result = movements.findAll(MovementSpecifications.all(),
                 PageRequest.of(0, limit, Sort.by(Sort.Order.desc("id"))));
         Set<Long> reversed = reversedIds(result.getContent());
         return result.getContent().stream()
